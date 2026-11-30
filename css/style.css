@@ -464,6 +464,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: s
 .cn-sec { padding: 52px 0 8px; scroll-margin-top: 70px; }
 .cn-sec h3 { font-size: 1.15rem; margin: 0 0 6px; }
 .cn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.cn-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0; }
+@media (max-width: 860px) { .cn-three { grid-template-columns: 1fr; } }
 .cn-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
 .cn-card p { margin: 0; }
 .cn-open { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }

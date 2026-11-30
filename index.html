@@ -61,6 +61,17 @@
   <script src="js/site.js"></script>
   <script src="js/timeline.js"></script>
   <script>
+    // Announcement text: plain lines become paragraphs, lines starting with "- " become a bullet list.
+    function annText(text) {
+      const out = []; let items = [];
+      const flush = () => { if (items.length) { out.push(`<ul class="ann-items">${items.join("")}</ul>`); items = []; } };
+      text.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+        if (l.startsWith("- ")) items.push(`<li>${md(l.slice(2))}</li>`);
+        else { flush(); out.push(`<p>${md(l)}</p>`); }
+      });
+      flush();
+      return out.join("");
+    }
     loadJSON("content/profile.json").then(p => {
       document.getElementById("name").textContent = p.name;
       // All texts accept **bold**, *italic* and [link](page) (see md() in js/site.js).
@@ -76,7 +87,7 @@
         document.getElementById("ann-list").innerHTML = ann.map(a => `
           <li class="ann">
             <span class="ann-icon" aria-hidden="true">📣</span>
-            <p>${md(a.text)}</p>
+            <div class="ann-body">${annText(a.text)}</div>
           </li>`).join("");
         document.getElementById("announcements").hidden = false;
       }

@@ -138,6 +138,9 @@ section { padding: 64px 0; }
   animation: ann-wiggle 3s ease-in-out 1.2s infinite;
 }
 .ann p { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+.ann-body { min-width: 0; }
+.ann-items { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 1.02rem; line-height: 1.45; }
+.ann-items li::marker { color: rgba(255, 255, 255, .75); }
 .ann strong { font-weight: 700; color: #fff; }
 .ann a {
   color: #fff; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px;

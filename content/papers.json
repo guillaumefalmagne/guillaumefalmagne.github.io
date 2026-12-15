@@ -84,7 +84,7 @@
       "disciplines": ["model", "cb", "hum", "ai", "soc"],
       "summary": "Sycophant, follower or contrarian? We model how tuning the influence of an AI on a human collective can make shared beliefs converge, split or oscillate.",
       "images": ["assets/photos/humanAI.png"],
-      "link": null
+      "link": "https://arxiv.org/abs/2612.22391"
     },
     {
       "id": "critical-transitions-review",
